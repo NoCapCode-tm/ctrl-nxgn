@@ -35,8 +35,8 @@ const ROUTE_META = {
     subtitle: 'Generate 10k+ bulk voucher batches, stackable LTD tiers, 3/6/12-mo promos & revocations.',
   },
   '/workspaces': {
-    title: 'Workspaces & Support Ops',
-    subtitle: 'Manage customer teams, extend trials, override quotas, and terminate sessions.',
+    title: 'Workspaces & Account Ops',
+    subtitle: 'Manage customer teams, delete accounts & linked data, extend trials, and terminate sessions.',
   },
   '/compliance': {
     title: 'GST Compliance & Webhooks',

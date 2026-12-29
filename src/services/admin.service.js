@@ -146,7 +146,7 @@ export const adminService = {
     }
   },
 
-  // Workspaces
+  // Workspaces & Accounts
   listWorkspaces: async (params = {}) => {
     const res = await apiClient.get('/superadmin/workspaces', { params })
     return unwrapData(res)
@@ -167,6 +167,43 @@ export const adminService = {
     return {
       data: unwrapData(res),
       message: res?.data?.message || 'Sessions revoked.',
+    }
+  },
+
+  getWorkspaceDeleteSummary: async (teamId) => {
+    const res = await apiClient.get(`/superadmin/workspaces/${teamId}/delete-summary`)
+    return unwrapData(res)
+  },
+
+  deleteWorkspaceAccount: async (teamId, { secretCode, deleteExternalFiles = true }) => {
+    const res = await apiClient.post(`/superadmin/workspaces/${teamId}/delete`, {
+      secretCode,
+      deleteExternalFiles,
+    })
+    return {
+      data: unwrapData(res),
+      message: res?.data?.message || 'Workspace and all linked data deleted.',
+    }
+  },
+
+  listAccounts: async (params = {}) => {
+    const res = await apiClient.get('/superadmin/accounts', { params })
+    return unwrapData(res)
+  },
+
+  getUserDeleteSummary: async (userId) => {
+    const res = await apiClient.get(`/superadmin/accounts/${userId}/delete-summary`)
+    return unwrapData(res)
+  },
+
+  deleteUserAccount: async (userId, { secretCode, deleteExternalFiles = true }) => {
+    const res = await apiClient.post(`/superadmin/accounts/${userId}/delete`, {
+      secretCode,
+      deleteExternalFiles,
+    })
+    return {
+      data: unwrapData(res),
+      message: res?.data?.message || 'Account and linked data deleted.',
     }
   },
 

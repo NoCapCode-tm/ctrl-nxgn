@@ -901,6 +901,10 @@ export default function WorkspacesPage() {
                 {deleteSummary.deleteSecretConfigured === false && (
                   <div
                     style={{
+                      display: 'flex',
+                      alignItems: 'flex-start',
+                      justifyContent: 'space-between',
+                      gap: '0.75em',
                       padding: '0.75em',
                       borderRadius: '0.65em',
                       background: 'color-mix(in srgb, var(--app-warn) 12%, transparent)',
@@ -908,9 +912,20 @@ export default function WorkspacesPage() {
                       fontSize: '0.84rem',
                     }}
                   >
-                    <strong>Backend configuration required:</strong> Add an 8-digit{' '}
-                    <code className="nx-mono">SUPERADMIN_DELETE_SECRET</code> value in{' '}
-                    <code className="nx-mono">Nexgn-backend/.env</code> before deleting accounts.
+                    <div>
+                      <strong>Backend configuration required:</strong> Add an 8-digit{' '}
+                      <code className="nx-mono">SUPERADMIN_DELETE_SECRET</code> (unquoted) in the
+                      server <code className="nx-mono">Nexgn-backend/.env</code> and recreate the
+                      running container (<code className="nx-mono">docker compose up -d --force-recreate</code>).
+                    </div>
+                    <button
+                      type="button"
+                      className="nx-btn nx-btn-sm"
+                      onClick={() => openDeleteModal(deleteTarget)}
+                      disabled={deleteSummaryLoading}
+                    >
+                      Re-check
+                    </button>
                   </div>
                 )}
               </>
